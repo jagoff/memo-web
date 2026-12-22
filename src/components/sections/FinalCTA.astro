@@ -15,7 +15,9 @@ const { copy } = Astro.props;
     <h2 id="final-cta-title">{copy.title}</h2>
     <p class="final-body">{copy.body}</p>
     <div class="final-actions">
-      <a class="button button--primary" href="#install">{copy.install}</a>
+      <a class="button button--primary" href="#install">
+        {copy.install}
+      </a>
       <a class="button button--secondary" href="https://github.com/jagoff/memo">
         {copy.github}
         <span aria-hidden="true">↗</span>

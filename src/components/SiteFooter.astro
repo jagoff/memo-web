@@ -16,14 +16,20 @@ const { copy } = Astro.props;
     </div>
 
     <ul class="project-links">
-      <li><a href="https://github.com/jagoff/memo">{copy.source}</a></li>
-      <li><a href="https://pypi.org/project/mlx-memo/">{copy.pypi}</a></li>
+      <li>
+        <a href="https://github.com/jagoff/memo">{copy.source}</a>
+      </li>
+      <li>
+        <a href="https://pypi.org/project/mlx-memo/">{copy.pypi}</a>
+      </li>
       <li>
         <a href="https://opensource.org/license/mit/">{copy.license}</a>
       </li>
     </ul>
 
-    <a class="author-link" href="https://github.com/jagoff">{copy.by}</a>
+    <a class="author-link" href="https://github.com/jagoff">
+      {copy.by}
+    </a>
   </div>
 </footer>
 

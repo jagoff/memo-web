@@ -14,11 +14,15 @@ const agents = ["Claude Code", "Codex", "Cursor", "Devin", "Cline", "MCP"];
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow">{copy.eyebrow}</p>
-      <h1 class="display" id="hero-title">{copy.title}</h1>
+      <h1 class="display" id="hero-title">
+        {copy.title}
+      </h1>
       <p class="hero-body">{copy.body}</p>
 
       <div class="hero-actions">
-        <a class="button button--primary" href="#install">{copy.install}</a>
+        <a class="button button--primary" href="#install">
+          {copy.install}
+        </a>
         <a
           class="button button--secondary"
           href="https://github.com/jagoff/memo"
@@ -39,14 +43,12 @@ const agents = ["Claude Code", "Codex", "Cursor", "Devin", "Cline", "MCP"];
       </div>
 
       <ul class="agent-list">
-        {
-          agents.map((agent) => (
-            <li>
-              <span aria-hidden="true" />
-              {agent}
-            </li>
-          ))
-        }
+        {agents.map((agent) => (
+          <li>
+            <span aria-hidden="true" />
+            {agent}
+          </li>
+        ))}
       </ul>
     </div>
 

@@ -320,8 +320,15 @@ const locale = "en";
 
 <!doctype html>
 <html lang={locale}>
-  <head><meta charset="utf-8" /><title>memo</title></head>
-  <body><main><h1>Your AI should remember.</h1></main></body>
+  <head>
+    <meta charset="utf-8" />
+    <title>memo</title>
+  </head>
+  <body>
+    <main>
+      <h1>Your AI should remember.</h1>
+    </main>
+  </body>
 </html>
 ```
 
@@ -334,8 +341,15 @@ const locale = "es";
 
 <!doctype html>
 <html lang={locale}>
-  <head><meta charset="utf-8" /><title>memo</title></head>
-  <body><main><h1>Tu IA debería recordar.</h1></main></body>
+  <head>
+    <meta charset="utf-8" />
+    <title>memo</title>
+  </head>
+  <body>
+    <main>
+      <h1>Tu IA debería recordar.</h1>
+    </main>
+  </body>
 </html>
 ```
 

@@ -28,43 +28,39 @@ if (features.length !== 4) {
     </div>
 
     <div class="feature-grid">
-      {
-        features.map((feature, index) => (
-          <article data-feature-card data-feature-id={feature.id}>
-            <div class="feature-meta">
-              <span aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <svg
-                class={`feature-mark feature-mark--${feature.id}`}
-                viewBox="0 0 64 64"
-                aria-hidden="true"
-                focusable="false"
-                role="presentation"
-              >
-                <circle cx="32" cy="32" r="24" />
-                {feature.id === "time-machine" && (
-                  <path d="M32 18V33L42 39M19 21L13 22L14 16" />
-                )}
-                {feature.id === "contradictions" && (
-                  <path d="M19 22L45 42M45 22L19 42M17 32H47" />
-                )}
-                {feature.id === "capture" && (
-                  <path d="M18 25V18H25M39 18H46V25M46 39V46H39M25 46H18V39M25 32H39" />
-                )}
-                {feature.id === "cross-agent" && (
-                  <path d="M20 23L32 32L44 23M20 41L32 32L44 41" />
-                )}
-              </svg>
-            </div>
+      {features.map((feature, index) => (
+        <article data-feature-card data-feature-id={feature.id}>
+          <div class="feature-meta">
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <svg
+              class={`feature-mark feature-mark--${feature.id}`}
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+              focusable="false"
+              role="presentation"
+            >
+              <circle cx="32" cy="32" r="24" />
+              {feature.id === "time-machine" && (
+                <path d="M32 18V33L42 39M19 21L13 22L14 16" />
+              )}
+              {feature.id === "contradictions" && (
+                <path d="M19 22L45 42M45 22L19 42M17 32H47" />
+              )}
+              {feature.id === "capture" && (
+                <path d="M18 25V18H25M39 18H46V25M46 39V46H39M25 46H18V39M25 32H39" />
+              )}
+              {feature.id === "cross-agent" && (
+                <path d="M20 23L32 32L44 23M20 41L32 32L44 41" />
+              )}
+            </svg>
+          </div>
 
-            <div>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
-            </div>
-          </article>
-        ))
-      }
+          <div>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

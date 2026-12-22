@@ -23,25 +23,23 @@ const { copy, id = "comparison" } = Astro.props;
       tabindex="0"
     >
       <table>
-        <caption>
-          {copy.body}
-        </caption>
+        <caption>{copy.body}</caption>
         <thead>
           <tr>
-            {copy.headers.map((header) => <th scope="col">{header}</th>)}
+            {copy.headers.map((header) => (
+              <th scope="col">{header}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {
-            copy.rows.map((row) => (
-              <tr>
-                <th scope="row">{row.capability}</th>
-                <td class="memo-value">{row.memo}</td>
-                <td>{row.cloud}</td>
-                <td>{row.vector}</td>
-              </tr>
-            ))
-          }
+          {copy.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.capability}</th>
+              <td class="memo-value">{row.memo}</td>
+              <td>{row.cloud}</td>
+              <td>{row.vector}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

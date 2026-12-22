@@ -23,16 +23,14 @@ const { steps } = Astro.props;
   </svg>
 
   <ol>
-    {
-      steps.map((step, index) => (
-        <li data-loop-step>
-          <span class="step-number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <p>{step}</p>
-        </li>
-      ))
-    }
+    {steps.map((step, index) => (
+      <li data-loop-step>
+        <span class="step-number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <p>{step}</p>
+      </li>
+    ))}
   </ol>
 </div>
 

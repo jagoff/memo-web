@@ -18,22 +18,18 @@ const { copy, id = "faq" } = Astro.props;
     </div>
 
     <div class="faq-list">
-      {
-        copy.items.map(({ question, answer }, index) => (
-          <details open={index === 0}>
-            <summary>
-              <span aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{question}</h3>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </summary>
-            <p>{answer}</p>
-          </details>
-        ))
-      }
+      {copy.items.map(({ question, answer }, index) => (
+        <details open={index === 0}>
+          <summary>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{question}</h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>
