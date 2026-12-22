@@ -24,4 +24,16 @@ describe("ActivityChart release link semantics", () => {
     expect(svgMarkup).toContain("href={point.url}");
     expect(svgMarkup).toContain("aria-label={`${point.tag} — ${releaseDate}`}");
   });
+
+  it("keeps visible metric text inside each metric link's accessible name", () => {
+    const metricMarkup = activityChartSource.slice(
+      activityChartSource.indexOf('<dl class="metric-grid">'),
+      activityChartSource.indexOf("</dl>"),
+    );
+
+    expect(metricMarkup).not.toContain("aria-label");
+    expect(metricMarkup).toContain(
+      '<span class="sr-only">{metric.label}: </span>',
+    );
+  });
 });

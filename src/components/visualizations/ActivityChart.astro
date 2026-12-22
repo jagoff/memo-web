@@ -100,34 +100,28 @@ const metrics = [
 
 <div class="activity-panel">
   <dl class="metric-grid">
-    {
-      metrics.map((metric) => (
-        <div class="metric-card">
-          <dt>{metric.label}</dt>
-          <dd>
-            <a
-              href={metric.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${metric.label}: ${metric.value} — ${metric.source}`}
+    {metrics.map((metric) => (
+      <div class="metric-card">
+        <dt>{metric.label}</dt>
+        <dd>
+          <a href={metric.href} target="_blank" rel="noreferrer">
+            <span class="sr-only">{metric.label}: </span>
+            <span
+              class="metric-value"
+              data-evidence-number={
+                metric.integer ? String(metric.value) : undefined
+              }
             >
-              <span
-                class="metric-value"
-                data-evidence-number={
-                  metric.integer ? String(metric.value) : undefined
-                }
-              >
-                {metric.value}
-              </span>
-              <span class="metric-source">
-                {metric.source}
-                <span aria-hidden="true">↗</span>
-              </span>
-            </a>
-          </dd>
-        </div>
-      ))
-    }
+              {metric.value}
+            </span>
+            <span class="metric-source">
+              {metric.source}
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </dd>
+      </div>
+    ))}
   </dl>
 
   <figure class="release-chart">
@@ -141,49 +135,45 @@ const metrics = [
       <desc id={chartDescriptionId}>{labels.chartDescription}</desc>
 
       <line class="chart-axis" x1="12" y1="202" x2="668" y2="202"></line>
-      {
-        points.length > 1 && (
-          <polyline class="release-line" points={polylinePoints} />
-        )
-      }
-      {
-        points.map((point, index) => {
-          const releaseDate = releaseDates.get(point.tag) ?? "";
-          const textAnchor =
-            index === 0
-              ? "start"
-              : index === points.length - 1
-                ? "end"
-                : "middle";
+      {points.length > 1 && (
+        <polyline class="release-line" points={polylinePoints} />
+      )}
+      {points.map((point, index) => {
+        const releaseDate = releaseDates.get(point.tag) ?? "";
+        const textAnchor =
+          index === 0
+            ? "start"
+            : index === points.length - 1
+              ? "end"
+              : "middle";
 
-          return (
-            <a
-              href={point.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${point.tag} — ${releaseDate}`}
+        return (
+          <a
+            href={point.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${point.tag} — ${releaseDate}`}
+          >
+            <circle class="release-halo" cx={point.x} cy={point.y} r="11" />
+            <circle class="release-point" cx={point.x} cy={point.y} r="5" />
+            <line
+              class="release-tick"
+              x1={point.x}
+              y1={point.y + 12}
+              x2={point.x}
+              y2="202"
+            />
+            <text
+              class="release-tag"
+              x={point.x}
+              y={point.y - 18}
+              text-anchor={textAnchor}
             >
-              <circle class="release-halo" cx={point.x} cy={point.y} r="11" />
-              <circle class="release-point" cx={point.x} cy={point.y} r="5" />
-              <line
-                class="release-tick"
-                x1={point.x}
-                y1={point.y + 12}
-                x2={point.x}
-                y2="202"
-              />
-              <text
-                class="release-tag"
-                x={point.x}
-                y={point.y - 18}
-                text-anchor={textAnchor}
-              >
-                {point.tag}
-              </text>
-            </a>
-          );
-        })
-      }
+              {point.tag}
+            </text>
+          </a>
+        );
+      })}
     </svg>
 
     <figcaption>
@@ -205,13 +195,11 @@ const metrics = [
   <p class="freshness" data-public-data-freshness>
     {copy.updated}: <time datetime={data.updatedAt}>{updatedDate}</time>
   </p>
-  {
-    stale && (
-      <p class="stale-note" data-public-data-stale>
-        {labels.stale} <time datetime={data.updatedAt}>{updatedDate}</time>.
-      </p>
-    )
-  }
+  {stale && (
+    <p class="stale-note" data-public-data-stale>
+      {labels.stale} <time datetime={data.updatedAt}>{updatedDate}</time>.
+    </p>
+  )}
 </div>
 
 <style>
