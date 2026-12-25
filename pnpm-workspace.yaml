@@ -1,3 +1,6 @@
 allowBuilds:
   esbuild: true
   sharp: true
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/fraunces@6.0.0"
+  - "@fontsource-variable/geist@6.0.0"
